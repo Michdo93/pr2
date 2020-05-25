@@ -140,7 +140,7 @@ bool GazeboGraspGripper::HandleAttach(const std::string& objName)
         std::cerr<<"ERROR: Object ModelPtr "<<objName<<" not found in world, can't attach it"<<std::endl;
         return false;
     }
-    ignition::math::Pose3d diff = obj->GetLink()->GetWorldPose() - this->palmLink->GetWorldPose();
+    ignition::math::Pose3d diff = obj->GetLink()->WorldPose() - this->palmLink->WorldPose();
     this->palmLink->AttachStaticModel(obj,diff);
 #else
     physics::CollisionPtr obj = boost::dynamic_pointer_cast<physics::Collision>(world->EntityByName(objName));
@@ -148,7 +148,7 @@ bool GazeboGraspGripper::HandleAttach(const std::string& objName)
         std::cerr<<"ERROR: Object "<<objName<<" not found in world, can't attach it"<<std::endl;
         return false;
     }
-    ignition::math::Pose3d diff = obj->GetLink()->GetWorldPose() - this->palmLink->GetWorldPose();
+    ignition::math::Pose3d diff = obj->GetLink()->WorldPose() - this->palmLink->WorldPose();
     this->fixedJoint->Load(this->palmLink,obj->GetLink(), diff);
     this->fixedJoint->Init();
     this->fixedJoint->SetUpperLimit(0, 0);
