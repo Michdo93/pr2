@@ -570,7 +570,7 @@ void GazeboGraspFix::OnUpdate() {
             ignition::math::Pose3d currLinkWorldPose=cpInfo.collLink->GetLink()->WorldPose();
 
             // Get transform for currLinkWorldPose as matrix
-            ignition::math::Matrix4<double> worldToLink=currLinkWorldPose.rot.GetAsMatrix4();
+            ignition::math::Matrix4<double> worldToLink=currLinkWorldPose.Rot.GetAsMatrix4();
             worldToLink.SetTranslate(currLinkWorldPose.Pos);
 
             // Get the transform from collision link to contact point
@@ -756,7 +756,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             ignition::math::Pose3d linkWorldPose=linkCollision->GetLink()->WorldPose();
 
             // To find out the collision point relative to the Link's local coordinate system, first get the Poses as 4x4 matrices
-            ignition::math::Matrix4<double> worldToLink=linkWorldPose.rot.GetAsMatrix4();
+            ignition::math::Matrix4<double> worldToLink=linkWorldPose.Rot.GetAsMatrix4();
             worldToLink.SetTranslate(linkWorldPose.Pos);
             
             ignition::math::Matrix4<double> worldToContact=ignition::math::Matrix4<double>::IDENTITY;
@@ -778,18 +778,18 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             std::cout<<"coll world pose: "<<linkWorldPose.Pos.x<<", "<<linkWorldPose.Pos.y<<", "<<linkWorldPose.Pos.z<<std::endl; 
             std::cout<<"contact avg pose: "<<avgPos.x<<", "<<avgPos.y<<", "<<avgPos.z<<std::endl; 
 
-            ignition::math::Vector3d lX=linkWorldPose.rot.GetXAxis();    
-            ignition::math::Vector3d lY=linkWorldPose.rot.GetYAxis();    
-            ignition::math::Vector3d lZ=linkWorldPose.rot.GetZAxis();    
+            ignition::math::Vector3d lX=linkWorldPose.Rot.GetXAxis();    
+            ignition::math::Vector3d lY=linkWorldPose.Rot.GetYAxis();    
+            ignition::math::Vector3d lZ=linkWorldPose.Rot.GetZAxis();    
     
-            std::cout<<"World ori: "<<linkWorldPose.rot.x<<","<<linkWorldPose.rot.y<<","<<linkWorldPose.rot.z<<","<<linkWorldPose.rot.w<<std::endl;
+            std::cout<<"World ori: "<<linkWorldPose.Rot.x<<","<<linkWorldPose.Rot.y<<","<<linkWorldPose.Rot.z<<","<<linkWorldPose.Rot.w<<std::endl;
             std::cout<<"x axis: "<<lX.x<<","<<lX.y<<","<<lX.z<<std::endl;
             std::cout<<"y axis: "<<lY.x<<","<<lY.y<<","<<lY.z<<std::endl;
             std::cout<<"z axis: "<<lZ.x<<","<<lZ.y<<","<<lZ.z<<std::endl;*/
 
             // now, get the pose of the object and compute it's relative position to the collision surface.
             ignition::math::Pose3d objWorldPose = objCollision->GetLink()->WorldPose();
-            ignition::math::Matrix4<double> worldToObj = objWorldPose.rot.GetAsMatrix4();
+            ignition::math::Matrix4<double> worldToObj = objWorldPose.Rot.GetAsMatrix4();
             worldToObj.SetTranslate(objWorldPose.Pos);
     
             ignition::math::Matrix4<double> objInLocal = worldToLinkInv * worldToObj;
