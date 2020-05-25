@@ -200,7 +200,7 @@ void GazeboGraspFix::Load(physics::ModelPtr _parent, sdf::ElementPtr _sdf)
 
     // ++++++++++++ start up things +++++++++++++++
 
-    physics::PhysicsEnginePtr physics = this->world->GetPhysicsEngine();
+    physics::PhysicsEnginePtr physics = this->world->Physics();
     this->node->Init(this->world->GetName());
     physics::ContactManager * contactManager = physics->GetContactManager();
     contactManager->PublishContacts(); //XXX not sure I need this?
@@ -564,10 +564,10 @@ void GazeboGraspFix::OnUpdate() {
             ignition::math::Vector3d relObjPos=cpInfo.objPos/cpInfo.sum;
            
             // get current world pose of object 
-            gazebo::math::Pose currObjWorldPose=cpInfo.collObj->GetLink()->GetWorldPose();
+            ignition::math::Pose3d currObjWorldPose=cpInfo.collObj->GetLink()->GetWorldPose();
 
             // get world pose of link
-            gazebo::math::Pose currLinkWorldPose=cpInfo.collLink->GetLink()->GetWorldPose();
+            ignition::math::Pose3d currLinkWorldPose=cpInfo.collLink->GetLink()->GetWorldPose();
 
             // Get transform for currLinkWorldPose as matrix
             gazebo::math::Matrix4 worldToLink=currLinkWorldPose.rot.GetAsMatrix4();
@@ -679,9 +679,9 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
     // for all contacts...
     for (int i = 0; i < _msg->contact_size(); ++i) {
         physics::CollisionPtr collision1 = boost::dynamic_pointer_cast<physics::Collision>(
-                this->world->GetEntity(_msg->contact(i).collision1()));
+                this->world->EntityByName(_msg->contact(i).collision1()));
         physics::CollisionPtr collision2 = boost::dynamic_pointer_cast<physics::Collision>(
-                this->world->GetEntity(_msg->contact(i).collision2()));
+                this->world->EntityByName(_msg->contact(i).collision2()));
 
         if ((collision1 && !collision1->IsStatic()) && (collision2 && !collision2->IsStatic()))
         {
@@ -753,7 +753,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             avgPos/=contact.count;
 
             // now, get average pose relative to the colliding link
-            gazebo::math::Pose linkWorldPose=linkCollision->GetLink()->GetWorldPose();
+            ignition::math::Pose3d linkWorldPose=linkCollision->GetLink()->GetWorldPose();
 
             // To find out the collision point relative to the Link's local coordinate system, first get the Poses as 4x4 matrices
             gazebo::math::Matrix4 worldToLink=linkWorldPose.rot.GetAsMatrix4();
@@ -788,7 +788,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             std::cout<<"z axis: "<<lZ.x<<","<<lZ.y<<","<<lZ.z<<std::endl;*/
 
             // now, get the pose of the object and compute it's relative position to the collision surface.
-            gazebo::math::Pose objWorldPose = objCollision->GetLink()->GetWorldPose();
+            ignition::math::Pose3d objWorldPose = objCollision->GetLink()->GetWorldPose();
             gazebo::math::Matrix4 worldToObj = objWorldPose.rot.GetAsMatrix4();
             worldToObj.SetTranslate(objWorldPose.pos);
     
