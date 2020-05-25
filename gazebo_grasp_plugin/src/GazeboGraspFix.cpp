@@ -571,7 +571,7 @@ void GazeboGraspFix::OnUpdate() {
 
             // Get transform for currLinkWorldPose as matrix
             ignition::math::Matrix4 worldToLink=currLinkWorldPose.rot.GetAsMatrix4();
-            worldToLink.SetTranslate(currLinkWorldPose.pos);
+            worldToLink.SetTranslate(currLinkWorldPose.Pos);
 
             // Get the transform from collision link to contact point
             ignition::math::Matrix4 linkToContact=ignition::math::Matrix4::IDENTITY;
@@ -589,7 +589,7 @@ void GazeboGraspFix::OnUpdate() {
             ignition::math::Vector3d oldObjDist= relContactPos - relObjPos;
             // the same vector as \e oldObjDist, but calculated by the current world pose
             // of object and the current location of the initial contact location on the link.
-            ignition::math::Vector3d newObjDist= currContactWorldPose - currObjWorldPose.pos; // new distance from contact to object
+            ignition::math::Vector3d newObjDist= currContactWorldPose - currObjWorldPose.Pos; // new distance from contact to object
             
             //std::cout<<"Obj Trans "<<cpInfo.collLink->GetName()<<": "<<relObjPos.x<<", "<<relObjPos.y<<", "<<relObjPos.z<<std::endl;
             //std::cout<<"Cont Trans "<<cpInfo.collLink->GetName()<<": "<<relContactPos.x<<", "<<relContactPos.y<<", "<<relContactPos.z<<std::endl;
@@ -757,7 +757,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
 
             // To find out the collision point relative to the Link's local coordinate system, first get the Poses as 4x4 matrices
             ignition::math::Matrix4 worldToLink=linkWorldPose.rot.GetAsMatrix4();
-            worldToLink.SetTranslate(linkWorldPose.pos);
+            worldToLink.SetTranslate(linkWorldPose.Pos);
             
             ignition::math::Matrix4 worldToContact=ignition::math::Matrix4::IDENTITY;
             //we can assume that the contact has identity rotation because we don't care about its orientation.
@@ -773,9 +773,9 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             //std::cout<<"---------"<<std::endl;    
             //std::cout<<"CNT in loc: "<<contactPosInLocal.x<<","<<contactPosInLocal.y<<","<<contactPosInLocal.z<<std::endl;
 
-            /*ignition::math::Vector3d sDiff=avgPos-linkWorldPose.pos;
+            /*ignition::math::Vector3d sDiff=avgPos-linkWorldPose.Pos;
             std::cout<<"SIMPLE trans: "<<sDiff.x<<","<<sDiff.y<<","<<sDiff.z<<std::endl;
-            std::cout<<"coll world pose: "<<linkWorldPose.pos.x<<", "<<linkWorldPose.pos.y<<", "<<linkWorldPose.pos.z<<std::endl; 
+            std::cout<<"coll world pose: "<<linkWorldPose.Pos.x<<", "<<linkWorldPose.Pos.y<<", "<<linkWorldPose.Pos.z<<std::endl; 
             std::cout<<"contact avg pose: "<<avgPos.x<<", "<<avgPos.y<<", "<<avgPos.z<<std::endl; 
 
             ignition::math::Vector3d lX=linkWorldPose.rot.GetXAxis();    
@@ -790,7 +790,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             // now, get the pose of the object and compute it's relative position to the collision surface.
             ignition::math::Pose3d objWorldPose = objCollision->GetLink()->WorldPose();
             ignition::math::Matrix4 worldToObj = objWorldPose.rot.GetAsMatrix4();
-            worldToObj.SetTranslate(objWorldPose.pos);
+            worldToObj.SetTranslate(objWorldPose.Pos);
     
             ignition::math::Matrix4 objInLocal = worldToLinkInv * worldToObj;
             ignition::math::Vector3d objPosInLocal = objInLocal.GetTranslation();
