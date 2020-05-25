@@ -140,7 +140,7 @@ bool GazeboGraspGripper::HandleAttach(const std::string& objName)
         std::cerr<<"ERROR: Object ModelPtr "<<objName<<" not found in world, can't attach it"<<std::endl;
         return false;
     }
-    gazebo::math::Pose diff = obj->GetLink()->GetWorldPose() - this->palmLink->GetWorldPose();
+    ignition::math::Pose3d diff = obj->GetLink()->GetWorldPose() - this->palmLink->GetWorldPose();
     this->palmLink->AttachStaticModel(obj,diff);
 #else
     physics::CollisionPtr obj = boost::dynamic_pointer_cast<physics::Collision>(world->EntityByName(objName));
@@ -148,11 +148,11 @@ bool GazeboGraspGripper::HandleAttach(const std::string& objName)
         std::cerr<<"ERROR: Object "<<objName<<" not found in world, can't attach it"<<std::endl;
         return false;
     }
-    gazebo::math::Pose diff = obj->GetLink()->GetWorldPose() - this->palmLink->GetWorldPose();
+    ignition::math::Pose3d diff = obj->GetLink()->GetWorldPose() - this->palmLink->GetWorldPose();
     this->fixedJoint->Load(this->palmLink,obj->GetLink(), diff);
     this->fixedJoint->Init();
-    this->fixedJoint->SetHighStop(0, 0);
-    this->fixedJoint->SetLowStop(0, 0);
+    this->fixedJoint->SetUpperLimit(0, 0);
+    this->fixedJoint->SetLowerLimit(0, 0);
     if (this->disableCollisionsOnAttach) {
         // we can disable collisions of the grasped object, because when the fingers keep colliding with
         // it, the fingers keep wobbling, which can create difficulties when moving the arm. 
