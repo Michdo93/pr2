@@ -60,19 +60,20 @@ link_directories(
 )
 
 ## Declare a cpp library
-add_library(gazebo_grasp_fix SHARED src/GazeboGraspFix.cpp src/GazeboGraspGripper.cpp)
+# TODO: Fix migration issues
+#add_library(gazebo_grasp_fix SHARED src/GazeboGraspFix.cpp src/GazeboGraspGripper.cpp)
 
 ## Add cmake target dependencies of the executable/library
 ## as an example, message headers may need to be generated before nodes
 # add_dependencies(gazebo_grasp_plugin_node gazebo_grasp_plugin_generate_messages_cpp)
-add_dependencies(gazebo_grasp_fix ${catkin_EXPORTED_TARGETS})
+#add_dependencies(gazebo_grasp_fix ${catkin_EXPORTED_TARGETS})
 
 ## Specify libraries to link a library or executable target against
 
-target_link_libraries(gazebo_grasp_fix
+#target_link_libraries(gazebo_grasp_fix
 	#${GAZEBO_LIBRARIES}
-	${Boost_LIBRARIES}
-)
+#	${Boost_LIBRARIES}
+#)
 
 #############
 ## Install ##

@@ -579,7 +579,7 @@ void GazeboGraspFix::OnUpdate() {
                     
             // the current world position of the contact point right now is:
             ignition::math::Matrix4<double> _currContactWorldPose=worldToLink*linkToContact;
-            ignition::math::Vector3d currContactWorldPose=_currContactWorldPose.GetTranslation();
+            ignition::math::Vector3d currContactWorldPose=_currContactWorldPose.Translation();
 
             // the initial contact point location on the link should still correspond
             // to the initial contact point location on the object.
@@ -768,7 +768,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             // hence, contactInLocal = worldToLink.Inv * worldToContact
             ignition::math::Matrix4<double> worldToLinkInv = worldToLink.Inverse();
             ignition::math::Matrix4<double> contactInLocal = worldToLinkInv * worldToContact;
-            ignition::math::Vector3d contactPosInLocal = contactInLocal.GetTranslation();
+            ignition::math::Vector3d contactPosInLocal = contactInLocal.Translation();
             
             //std::cout<<"---------"<<std::endl;    
             //std::cout<<"CNT in loc: "<<contactPosInLocal.x<<","<<contactPosInLocal.y<<","<<contactPosInLocal.z<<std::endl;
@@ -778,9 +778,9 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             std::cout<<"coll world pose: "<<linkWorldPose.Pos.x<<", "<<linkWorldPose.Pos.y<<", "<<linkWorldPose.Pos.z<<std::endl; 
             std::cout<<"contact avg pose: "<<avgPos.x<<", "<<avgPos.y<<", "<<avgPos.z<<std::endl; 
 
-            ignition::math::Vector3d lX=linkWorldPose.Rot.GetXAxis();    
-            ignition::math::Vector3d lY=linkWorldPose.Rot.GetYAxis();    
-            ignition::math::Vector3d lZ=linkWorldPose.Rot.GetZAxis();    
+            ignition::math::Vector3d lX=linkWorldPose.Rot.XAxis();    
+            ignition::math::Vector3d lY=linkWorldPose.Rot.YAxis();    
+            ignition::math::Vector3d lZ=linkWorldPose.Rot.ZAxis();    
     
             std::cout<<"World ori: "<<linkWorldPose.Rot.x<<","<<linkWorldPose.Rot.y<<","<<linkWorldPose.Rot.z<<","<<linkWorldPose.Rot.w<<std::endl;
             std::cout<<"x axis: "<<lX.x<<","<<lX.y<<","<<lX.z<<std::endl;
@@ -793,7 +793,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             worldToObj.SetTranslate(objWorldPose.Pos);
     
             ignition::math::Matrix4<double> objInLocal = worldToLinkInv * worldToObj;
-            ignition::math::Vector3d objPosInLocal = objInLocal.GetTranslation();
+            ignition::math::Vector3d objPosInLocal = objInLocal.Translation();
 
             {
                 boost::mutex::scoped_lock lock(this->mutexContacts);
