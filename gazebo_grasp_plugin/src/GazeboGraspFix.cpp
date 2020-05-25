@@ -221,7 +221,7 @@ class GazeboGraspFix::ObjectContactInfo
     public:
      
     // all forces effecting on the object
-    std::vector<gazebo::math::Vector3> appliedForces;
+    std::vector<ignition::math::Vector3d> appliedForces;
 
     // all grippers involved in the process, along with
     // a number counting the number of contact points with the
@@ -337,15 +337,15 @@ public:
     physics::CollisionPtr collLink, collObj;
 
     // average force vector of the colliding point
-    gazebo::math::Vector3 force;
+    ignition::math::Vector3d force;
 
     // position (relative to reference frame of gripper
     // collision surface) where the contact happens on collision surface
-    gazebo::math::Vector3 pos;
+    ignition::math::Vector3d pos;
 
     // position (relative to reference frame of *gripper* collision surface)
     // where the object center is located during collision. 
-    gazebo::math::Vector3 objPos;
+    ignition::math::Vector3d objPos;
      
     // sum of force and pose (they are actually summed
     // up from several contact points).
@@ -387,7 +387,7 @@ void GazeboGraspFix::OnUpdate() {
         for (lIt=objIt->second.begin(); lIt!=objIt->second.end(); ++lIt){
             std::string linkName=lIt->first;
             CollidingPoint& collP=lIt->second;
-            gazebo::math::Vector3 avgForce=collP.force/collP.sum;
+            ignition::math::Vector3d avgForce=collP.force/collP.sum;
             // std::cout << "Found collision with "<<linkName<<": "<<avgForce.x<<", "<<avgForce.y<<", "<<avgForce.z<<" (avg over "<<collP.sum<<")"<<std::endl;
             objContInfo.appliedForces.push_back(avgForce);
             // insert the gripper (if it doesn't exist yet) and increase contact counter
@@ -559,9 +559,9 @@ void GazeboGraspFix::OnUpdate() {
         {
             CollidingPoint& cpInfo=pointIt->second;
             // initial distance from link to contact point (relative to link)
-            gazebo::math::Vector3 relContactPos=cpInfo.pos/cpInfo.sum;
+            ignition::math::Vector3d relContactPos=cpInfo.pos/cpInfo.sum;
             // initial distance from link to object (relative to link)
-            gazebo::math::Vector3 relObjPos=cpInfo.objPos/cpInfo.sum;
+            ignition::math::Vector3d relObjPos=cpInfo.objPos/cpInfo.sum;
            
             // get current world pose of object 
             gazebo::math::Pose currObjWorldPose=cpInfo.collObj->GetLink()->GetWorldPose();
@@ -579,17 +579,17 @@ void GazeboGraspFix::OnUpdate() {
                     
             // the current world position of the contact point right now is:
             gazebo::math::Matrix4 _currContactWorldPose=worldToLink*linkToContact;
-            gazebo::math::Vector3 currContactWorldPose=_currContactWorldPose.GetTranslation();
+            ignition::math::Vector3d currContactWorldPose=_currContactWorldPose.GetTranslation();
 
             // the initial contact point location on the link should still correspond
             // to the initial contact point location on the object.
 
             // initial vector from object center to contact point (relative to link,
             // because relObjPos and relContactPos are from center of link)
-            gazebo::math::Vector3 oldObjDist= relContactPos - relObjPos;
+            ignition::math::Vector3d oldObjDist= relContactPos - relObjPos;
             // the same vector as \e oldObjDist, but calculated by the current world pose
             // of object and the current location of the initial contact location on the link.
-            gazebo::math::Vector3 newObjDist= currContactWorldPose - currObjWorldPose.pos; // new distance from contact to object
+            ignition::math::Vector3d newObjDist= currContactWorldPose - currObjWorldPose.pos; // new distance from contact to object
             
             //std::cout<<"Obj Trans "<<cpInfo.collLink->GetName()<<": "<<relObjPos.x<<", "<<relObjPos.y<<", "<<relObjPos.z<<std::endl;
             //std::cout<<"Cont Trans "<<cpInfo.collLink->GetName()<<": "<<relContactPos.x<<", "<<relContactPos.y<<", "<<relContactPos.z<<std::endl;
@@ -625,15 +625,15 @@ void GazeboGraspFix::OnUpdate() {
     this->prevUpdateTime = common::Time::GetWallTime();
 }
     
-double angularDistance(const gazebo::math::Vector3& _v1, const gazebo::math::Vector3& _v2) {
-    gazebo::math::Vector3 v1=_v1;        
-    gazebo::math::Vector3 v2=_v2;
+double angularDistance(const ignition::math::Vector3d& _v1, const ignition::math::Vector3d& _v2) {
+    ignition::math::Vector3d v1=_v1;        
+    ignition::math::Vector3d v2=_v2;
     v1.Normalize();
     v2.Normalize();
     return acos(v1.Dot(v2));    
 }
 
-bool GazeboGraspFix::checkGrip(const std::vector<gazebo::math::Vector3>& forces, float minAngleDiff, float lengthRatio){
+bool GazeboGraspFix::checkGrip(const std::vector<ignition::math::Vector3d>& forces, float minAngleDiff, float lengthRatio){
     if (((lengthRatio > 1) || (lengthRatio < 0)) && (lengthRatio > 1e-04 && (fabs(lengthRatio-1) > 1e-04)))  {
         std::cerr<<"ERROR: checkGrip: always specify a lengthRatio of [0..1]"<<std::endl;
         return false;
@@ -642,16 +642,16 @@ bool GazeboGraspFix::checkGrip(const std::vector<gazebo::math::Vector3>& forces,
         std::cerr<<"ERROR: checkGrip: min angle must be at least 90 degrees (PI/2)"<<std::endl;
         return false;
     }
-    std::vector<gazebo::math::Vector3>::const_iterator it1, it2;
+    std::vector<ignition::math::Vector3d>::const_iterator it1, it2;
     for (it1=forces.begin(); it1!=forces.end(); ++it1){
-        gazebo::math::Vector3 v1=*it1;
+        ignition::math::Vector3d v1=*it1;
         for (it2=it1+1; it2!=forces.end(); ++it2){
-            gazebo::math::Vector3 v2=*it2;
+            ignition::math::Vector3d v2=*it2;
             float l1=v1.GetLength();
             float l2=v2.GetLength();
             if ((l1<1e-04) || (l2<1e-04)) continue;
-            /*gazebo::math::Vector3 _v1=v1;
-            gazebo::math::Vector3 _v2=v2;
+            /*ignition::math::Vector3d _v1=v1;
+            ignition::math::Vector3d _v2=v2;
             _v1/=l1;
             _v2/=l2;
             float angle=acos(_v1.Dot(_v2));*/
@@ -714,7 +714,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             }
 
             // all force vectors which are part of this contact
-            std::vector<gazebo::math::Vector3> force;
+            std::vector<ignition::math::Vector3d> force;
             
             // find out which part of the colliding entities is the object, *not* the gripper,
             // and copy all the forces applied to it into the vector 'force'.
@@ -740,14 +740,14 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
                     force.push_back(contact.wrench[k].body2Force);
             }
 
-            gazebo::math::Vector3 avgForce;
+            ignition::math::Vector3d avgForce;
             // compute average/sum of the forces applied on the object
             for (int k=0; k<force.size(); ++k){
                 avgForce+=force[k];
             }    
             avgForce/=force.size();
 
-            gazebo::math::Vector3 avgPos;
+            ignition::math::Vector3d avgPos;
             // compute center point (average pose) of all the origin positions of the forces appied
             for (int k=0; k<contact.count; ++k) avgPos+=contact.positions[k];
             avgPos/=contact.count;
@@ -768,19 +768,19 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             // hence, contactInLocal = worldToLink.Inv * worldToContact
             gazebo::math::Matrix4 worldToLinkInv = worldToLink.Inverse();
             gazebo::math::Matrix4 contactInLocal = worldToLinkInv * worldToContact;
-            gazebo::math::Vector3 contactPosInLocal = contactInLocal.GetTranslation();
+            ignition::math::Vector3d contactPosInLocal = contactInLocal.GetTranslation();
             
             //std::cout<<"---------"<<std::endl;    
             //std::cout<<"CNT in loc: "<<contactPosInLocal.x<<","<<contactPosInLocal.y<<","<<contactPosInLocal.z<<std::endl;
 
-            /*gazebo::math::Vector3 sDiff=avgPos-linkWorldPose.pos;
+            /*ignition::math::Vector3d sDiff=avgPos-linkWorldPose.pos;
             std::cout<<"SIMPLE trans: "<<sDiff.x<<","<<sDiff.y<<","<<sDiff.z<<std::endl;
             std::cout<<"coll world pose: "<<linkWorldPose.pos.x<<", "<<linkWorldPose.pos.y<<", "<<linkWorldPose.pos.z<<std::endl; 
             std::cout<<"contact avg pose: "<<avgPos.x<<", "<<avgPos.y<<", "<<avgPos.z<<std::endl; 
 
-            gazebo::math::Vector3 lX=linkWorldPose.rot.GetXAxis();    
-            gazebo::math::Vector3 lY=linkWorldPose.rot.GetYAxis();    
-            gazebo::math::Vector3 lZ=linkWorldPose.rot.GetZAxis();    
+            ignition::math::Vector3d lX=linkWorldPose.rot.GetXAxis();    
+            ignition::math::Vector3d lY=linkWorldPose.rot.GetYAxis();    
+            ignition::math::Vector3d lZ=linkWorldPose.rot.GetZAxis();    
     
             std::cout<<"World ori: "<<linkWorldPose.rot.x<<","<<linkWorldPose.rot.y<<","<<linkWorldPose.rot.z<<","<<linkWorldPose.rot.w<<std::endl;
             std::cout<<"x axis: "<<lX.x<<","<<lX.y<<","<<lX.z<<std::endl;
@@ -793,7 +793,7 @@ void GazeboGraspFix::OnContact(const ConstContactsPtr &_msg)
             worldToObj.SetTranslate(objWorldPose.pos);
     
             gazebo::math::Matrix4 objInLocal = worldToLinkInv * worldToObj;
-            gazebo::math::Vector3 objPosInLocal = objInLocal.GetTranslation();
+            ignition::math::Vector3d objPosInLocal = objInLocal.GetTranslation();
 
             {
                 boost::mutex::scoped_lock lock(this->mutexContacts);
