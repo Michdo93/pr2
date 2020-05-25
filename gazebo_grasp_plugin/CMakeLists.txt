@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 2.8.3)
 project(gazebo_grasp_plugin)
 
+# bug in gazebo dependencies
+# See https://bitbucket.org/ignitionrobotics/ign-cmake/issues/40
+
+
 add_definitions(-std=c++11)
 
 ## Find catkin macros and libraries
@@ -8,12 +12,13 @@ add_definitions(-std=c++11)
 ## is used, also find other catkin packages
 find_package(catkin REQUIRED COMPONENTS
   gazebo_ros
+  gazebo_dev
   geometry_msgs
   roscpp
   std_msgs
 )
 
-find_package(gazebo REQUIRED)
+#find_package(gazebo REQUIRED)
 
 ## Uncomment this if the package has a setup.py. This macro ensures
 ## modules and global scripts declared therein get installed
@@ -46,11 +51,11 @@ catkin_package(
 include_directories(
   include
   ${catkin_INCLUDE_DIRS}
-  ${GAZEBO_INCLUDE_DIRS}
+  #${GAZEBO_INCLUDE_DIRS}
 )
 
 link_directories(
-  ${GAZEBO_LIBRARY_DIRS}
+  #${GAZEBO_LIBRARY_DIRS}
   ${catkin_LIBRARY_DIRS}
 )
 
@@ -65,7 +70,7 @@ add_dependencies(gazebo_grasp_fix ${catkin_EXPORTED_TARGETS})
 ## Specify libraries to link a library or executable target against
 
 target_link_libraries(gazebo_grasp_fix
-	${GAZEBO_LIBRARIES}
+	#${GAZEBO_LIBRARIES}
 	${Boost_LIBRARIES}
 )
 
