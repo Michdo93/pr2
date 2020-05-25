@@ -595,7 +595,7 @@ void GazeboGraspFix::OnUpdate() {
             //std::cout<<"Cont Trans "<<cpInfo.collLink->GetName()<<": "<<relContactPos.x<<", "<<relContactPos.y<<", "<<relContactPos.z<<std::endl;
         
             // the difference between these vectors should not be too large...
-            float diff=fabs(oldObjDist.GetLength() - newObjDist.GetLength());
+            float diff=fabs(oldObjDist.Length() - newObjDist.Length());
             //std::cout<<"Diff for link "<<cpInfo.collLink->GetName()<<": "<<diff<<std::endl;
 
             if (diff > releaseTolerance) {
@@ -647,8 +647,8 @@ bool GazeboGraspFix::checkGrip(const std::vector<ignition::math::Vector3d>& forc
         ignition::math::Vector3d v1=*it1;
         for (it2=it1+1; it2!=forces.end(); ++it2){
             ignition::math::Vector3d v2=*it2;
-            float l1=v1.GetLength();
-            float l2=v2.GetLength();
+            float l1=v1.Length();
+            float l2=v2.Length();
             if ((l1<1e-04) || (l2<1e-04)) continue;
             /*ignition::math::Vector3d _v1=v1;
             ignition::math::Vector3d _v2=v2;
@@ -656,7 +656,7 @@ bool GazeboGraspFix::checkGrip(const std::vector<ignition::math::Vector3d>& forc
             _v2/=l2;
             float angle=acos(_v1.Dot(_v2));*/
             float angle=angularDistance(v1, v2);
-            // std::cout<<"Angular distance between v1.len="<<v1.GetLength()<<" and v2.len="<<v2.GetLength()<<": "<<angle*180/M_PI<<std::endl;
+            // std::cout<<"Angular distance between v1.len="<<v1.Length()<<" and v2.len="<<v2.Length()<<": "<<angle*180/M_PI<<std::endl;
             if (angle > minAngleDiff) {
                 float ratio;
                 if (l1>l2) ratio=l2/l1;

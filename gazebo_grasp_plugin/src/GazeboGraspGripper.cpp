@@ -50,7 +50,7 @@ bool GazeboGraspGripper::Init(physics::ModelPtr& _model,
     this->attached = false;
     this->disableCollisionsOnAttach = _disableCollisionsOnAttach;
     this->model = _model;
-    physics::PhysicsEnginePtr physics = this->model->GetWorld()->GetPhysicsEngine();
+    physics::PhysicsEnginePtr physics = this->model->GetWorld()->Physics();
     this->fixedJoint = physics->CreateJoint("revolute");
 
     this->palmLink = this->model->GetLink(palmLinkName);
@@ -143,7 +143,7 @@ bool GazeboGraspGripper::HandleAttach(const std::string& objName)
     gazebo::math::Pose diff = obj->GetLink()->GetWorldPose() - this->palmLink->GetWorldPose();
     this->palmLink->AttachStaticModel(obj,diff);
 #else
-    physics::CollisionPtr obj = boost::dynamic_pointer_cast<physics::Collision>(world->GetEntity(objName));
+    physics::CollisionPtr obj = boost::dynamic_pointer_cast<physics::Collision>(world->EntityByName(objName));
     if (!obj.get()){
         std::cerr<<"ERROR: Object "<<objName<<" not found in world, can't attach it"<<std::endl;
         return false;
@@ -180,7 +180,7 @@ void GazeboGraspGripper::HandleDetach(const std::string& objName)
     }
     this->palmLink->DetachStaticModel(objName);
 #else
-    physics::CollisionPtr obj = boost::dynamic_pointer_cast<physics::Collision>(world->GetEntity(objName));
+    physics::CollisionPtr obj = boost::dynamic_pointer_cast<physics::Collision>(world->EntityByName(objName));
     if (!obj.get()){
         std::cerr<<"ERROR: Object "<<objName<<" not found in world, can't attach it"<<std::endl;
         return;
