@@ -16,26 +16,7 @@
 		 type="spawn_model"
 		 respawn="false"
 		 output="screen"
-    	 args="-urdf -x $(arg x) -y $(arg y) -z $(arg z) -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -model butter_robot -param robot_description"/>
-
-
-  <!--GUI used to send fake joint values-->
-  <!--node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
-    <param name="use_gui" value="true"/>
-  </node-->
-
-  <!--Publish robot state to TF-->
-  <!-- <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
-    <remap from="/joint_states" to="/pr2/joint_states" />
-  </node> -->
-
-  <!-- <node name="joint_state_relay" pkg="topic_tools" type="relay"
-    args="/pr2/joint_states /joint_states"/> -->
-
-  <!--spawn a robot in gazebo world-->
-  <!-- <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false"
-    output="screen" args="-urdf -param robot_description
-    -x 0 -y -0 -z 0 -R 0 -P 0 -Y 0 -model pr2 "/> -->
+    	 args="-urdf -x $(arg x) -y $(arg y) -z $(arg z) -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -model pr2 -param robot_description"/>
 
 
 </launch>
