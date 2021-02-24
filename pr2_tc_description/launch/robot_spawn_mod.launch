@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <!--Include description and control launch files-->
+  <include file="$(find pr2_tc_description)/launch/robot_description_mod.launch"/>
+  <!-- <include file="$(find pr2_tc_description)/launch/robot_control_mod.launch"/> -->
+
+  <!--spawn a robot in gazebo world-->
+  <!--arg name="ROBOT_INITIAL_JOINTS" value="-J right_shoulder_pan_joint -1.5 -unpause"/-->
+  <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false"
+    output="screen" args="-urdf -param robot_description
+    -x 0 -y -0 -z 0 -R 0 -P 0 -Y 0 -model pr2 "/>
+
+</launch>
