@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 2.8.3)
 project(pr2_description)
 
 ## Compile as C++11, supported in ROS Kinetic and newer
-add_compile_options(-std=c++11)
+add_compile_options(-std=c++14)
 
 ## Find catkin macros and libraries
 ## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
@@ -151,12 +151,12 @@ include_directories(include ${Boost_INCLUDE_DIRS} ${catkin_INCLUDE_DIRS} ${EIGEN
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
-add_executable(pr2_motion src/pr2_motion.cpp)
-add_executable(pr2_pick_place_server src/pr2_pick_place_server.cpp)
-add_executable(pr2_cloud_transformer src/pr2_cloud_transformer.cpp)
-add_executable(pr2_segmentation src/pr2_segmentation.cpp)
-add_executable(pr2_feature_extractor src/feature_extractor.cpp)
-add_executable(pr2_pick_place_client src/pr2_pick_place_client.cpp)
+#add_executable(pr2_motion src/pr2_motion.cpp)
+#add_executable(pr2_pick_place_server src/pr2_pick_place_server.cpp)
+#add_executable(pr2_cloud_transformer src/pr2_cloud_transformer.cpp)
+#add_executable(pr2_segmentation src/pr2_segmentation.cpp)
+#add_executable(pr2_feature_extractor src/feature_extractor.cpp)
+#add_executable(pr2_pick_place_client src/pr2_pick_place_client.cpp)
 
 
 ## Rename C++ executable without prefix
@@ -167,19 +167,21 @@ add_executable(pr2_pick_place_client src/pr2_pick_place_client.cpp)
 
 ## Add cmake target dependencies of the executable
 ## same as for the library above
-add_dependencies(pr2_motion ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-add_dependencies(pr2_pick_place_server ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS} ${PROJECT_NAME}_generate_messages_cpp)
-add_dependencies(pr2_cloud_transformer ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-add_dependencies(pr2_segmentation ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-add_dependencies(pr2_feature_extractor ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-add_dependencies(pr2_pick_place_client ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+#add_dependencies(pr2_motion ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+# TOD: Fix error: static assertion failed: YOU_PERFORMED_AN_INVALID_TRANSFORMATION_CONVERSION
+#add_dependencies(pr2_pick_place_server ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS} ${PROJECT_NAME}_generate_messages_cpp)
+
+#add_dependencies(pr2_cloud_transformer ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+#add_dependencies(pr2_segmentation ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+#add_dependencies(pr2_feature_extractor ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+#add_dependencies(pr2_pick_place_client ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 ## Specify libraries to link a library or executable target against
-target_link_libraries(pr2_motion ${catkin_LIBRARIES})
-target_link_libraries(pr2_pick_place_server ${catkin_LIBRARIES})
-target_link_libraries(pr2_cloud_transformer ${catkin_LIBRARIES})
-target_link_libraries(pr2_segmentation ${catkin_LIBRARIES})
-target_link_libraries(pr2_feature_extractor ${catkin_LIBRARIES})
-target_link_libraries(pr2_pick_place_client ${catkin_LIBRARIES})
+#target_link_libraries(pr2_motion ${catkin_LIBRARIES})
+#target_link_libraries(pr2_pick_place_server ${catkin_LIBRARIES})
+#target_link_libraries(pr2_cloud_transformer ${catkin_LIBRARIES})
+#target_link_libraries(pr2_segmentation ${catkin_LIBRARIES})
+#target_link_libraries(pr2_feature_extractor ${catkin_LIBRARIES})
+#target_link_libraries(pr2_pick_place_client ${catkin_LIBRARIES})
 
 
 #############
