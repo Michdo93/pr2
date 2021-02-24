@@ -105,3 +105,61 @@ pr2:
       type: position_controllers/JointPositionController
       joint: laser_tilt_mount_joint
       pid: {p: 8.0, i: 0.1, d: 0.2}
+
+    fl_caster_rotation_joint_controller:
+      type: position_controllers/JointPositionController
+      joint: fl_caster_rotation_joint
+      pid: {p: 49.6, i: 2.0, d: 1.6}
+    
+    fr_caster_rotation_joint_controller:
+      type: position_controllers/JointPositionController
+      joint: fr_caster_rotation_joint
+      pid: {p: 49.6, i: 2.0, d: 1.6}
+
+    br_caster_rotation_joint_controller:
+      type: position_controllers/JointPositionController
+      joint: br_caster_rotation_joint
+      pid: {p: 49.6, i: 2.0, d: 1.6}
+
+    bl_caster_rotation_joint_controller:
+      type: position_controllers/JointPositionController
+      joint: bl_caster_rotation_joint
+      pid: {p: 49.6, i: 2.0, d: 1.6}
+    
+    fr_caster_l_wheel_joint_controller:
+      type: effort_controllers/JointVelocityController
+      joint: fr_caster_l_wheel_joint
+      pid: {p: 1000.0, i: 0.0, d: 100.0}
+    fr_caster_r_wheel_joint_controller:
+      type: effort_controllers/JointVelocityController
+      joint: fr_caster_r_wheel_joint
+      pid: {p: 1000.0, i: 0.0, d: 100.0}
+
+    fl_caster_l_wheel_joint_controller:
+      type: effort_controllers/JointVelocityController
+      joint: fl_caster_l_wheel_joint
+      pid: {p: 1000.0, i: 0.0, d: 100.0}
+    fl_caster_r_wheel_joint_controller:
+      type: effort_controllers/JointVelocityController
+      joint: fl_caster_r_wheel_joint
+      pid: {p: 1000.0, i: 0.0, d: 100.0}
+    
+    br_caster_l_wheel_joint_controller:
+      type: effort_controllers/JointVelocityController
+      joint: br_caster_l_wheel_joint
+      pid: {p: 1000.0, i: 0.0, d: 100.0}
+    br_caster_r_wheel_joint_controller:
+      type: effort_controllers/JointVelocityController
+      joint: br_caster_r_wheel_joint
+      pid: {p: 1000.0, i: 0.0, d: 100.0}
+
+    bl_caster_l_wheel_joint_controller:
+      type: effort_controllers/JointVelocityController
+      joint: bl_caster_l_wheel_joint
+      pid: {p: 1000.0, i: 0.0, d: 100.0}
+    bl_caster_r_wheel_joint_controller:
+      type: effort_controllers/JointVelocityController
+      joint: bl_caster_r_wheel_joint
+      pid: {p: 1000.0, i: 0.0, d: 100.0}
+
+

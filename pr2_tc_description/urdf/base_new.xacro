@@ -40,8 +40,7 @@
 
     </xacro:macro>
 
-    <xacro:macro name="pr2_wheel_transmission_v0" params="suffix parent reflect">
-        
+    <xacro:macro name="pr2_wheel_transmission_v0" params="suffix parent reflect">        
         <transmission type="pr2_mechanism_model/SimpleTransmission" name="${parent}_${suffix}_wheel_trans">  
             <type>transmission_interface/SimpleTransmission</type>      
             <joint name="${parent}_${suffix}_wheel_joint">
@@ -59,10 +58,10 @@
         <transmission type="pr2_mechanism_model/SimpleTransmission" name="${suffix}_rotation_trans">
             <type>transmission_interface/SimpleTransmission</type>
             <joint name="${suffix}_rotation_joint">
-                <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+                <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
             </joint>
             <actuator name="${suffix}_rotation_motor">            
-                <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+                <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
                 <mechanicalReduction>${-1 * 624/35 * 80/18}</mechanicalReduction>
             </actuator>
         </transmission>
