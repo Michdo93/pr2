@@ -1,16 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <!-- Head Macros -->
-    <xacro:include filename="$(find pr2_description)/urdf/head_v0/head.urdf.xacro" />
-    
-
-    <!-- PR2 tilting laser mount -->
-    <xacro:include filename="$(find pr2_description)/urdf/tilting_laser_v0/tilting_laser.urdf.xacro" />
-    
-
-
-
     <xacro:macro name="pr2_head_pan_v0" params="name parent *origin">
         <joint name="${name}_joint" type="revolute">
         <axis xyz="0 0 1" />

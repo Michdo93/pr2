@@ -46,10 +46,10 @@
 	<xacro:pr2_gripper_gazebo side="left"/>
 
 	<!-- Head -->
-	<!-- <xacro:pr2_head_v0 name="head" parent="torso_lift_link">
+	<xacro:pr2_head_v0 name="head" parent="torso_lift_link">
         <origin xyz="-0.01707 0.0 0.38145"
             rpy="0.0 0.0 0.0" />
-    </xacro:pr2_head_v0> -->
+    </xacro:pr2_head_v0>
 
 	<!-- Tlting Laser-->
 	<xacro:pr2_tilting_laser_v0 name="laser_tilt" parent="torso_lift_link" laser_calib_ref="0.0">
