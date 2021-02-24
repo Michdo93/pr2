@@ -41,19 +41,30 @@
     </xacro:macro>
 
     <xacro:macro name="pr2_wheel_transmission_v0" params="suffix parent reflect">
-        <transmission type="pr2_mechanism_model/SimpleTransmission" name="${parent}_${suffix}_wheel_trans">
-        <actuator name="${parent}_${suffix}_wheel_motor" />
-        <joint name="${parent}_${suffix}_wheel_joint" />
-        <mechanicalReduction>${reflect * 624/35 * 80/18}</mechanicalReduction>
+        
+        <transmission type="pr2_mechanism_model/SimpleTransmission" name="${parent}_${suffix}_wheel_trans">  
+            <type>transmission_interface/SimpleTransmission</type>      
+            <joint name="${parent}_${suffix}_wheel_joint">
+                <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+            </joint>
+            <actuator name="${parent}_${suffix}_wheel_motor">
+                <mechanicalReduction>${reflect * 624/35 * 80/18}</mechanicalReduction>
+                <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+            </actuator>
         </transmission>
-    </xacro:macro>   
+    </xacro:macro>
 
 
     <xacro:macro name="pr2_caster_transmission_v0" params="suffix">
         <transmission type="pr2_mechanism_model/SimpleTransmission" name="${suffix}_rotation_trans">
-        <actuator name="${suffix}_rotation_motor" />
-        <joint name="${suffix}_rotation_joint" />
-        <mechanicalReduction>${-1 * 624/35 * 80/18}</mechanicalReduction>
+            <type>transmission_interface/SimpleTransmission</type>
+            <joint name="${suffix}_rotation_joint">
+                <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+            </joint>
+            <actuator name="${suffix}_rotation_motor">            
+                <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+                <mechanicalReduction>${-1 * 624/35 * 80/18}</mechanicalReduction>
+            </actuator>
         </transmission>
     </xacro:macro>
 
