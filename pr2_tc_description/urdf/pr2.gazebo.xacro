@@ -150,8 +150,24 @@
     </gazebo>
   </xacro:macro>
 
+
+  <!-- Camera -->
   <gazebo reference="camera_link">
     <material>Gazebo/DarkGrey</material>
   </gazebo>
+
+  <!-- Head -->
+  <xacro:macro name="pr2_head_gazebo_v0" params="name">
+    <gazebo reference="${name}_plate_frame">
+      <material value="Gazebo/Grey" />
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Tilting Laser-->
+  <xacro:macro name="pr2_tilting_laser_gazebo_v0" params="name">
+      <gazebo reference="${name}_mount_link">
+      </gazebo>
+  </xacro:macro>
+
 
 </robot>

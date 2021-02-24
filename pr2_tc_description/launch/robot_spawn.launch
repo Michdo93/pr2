@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <!--Include description and control launch files-->
+  <include file="$(find pr2_tc_description)/launch/robot_description.launch"/>
+  <include file="$(find pr2_tc_description)/launch/robot_control.launch"/>
+
+</launch>

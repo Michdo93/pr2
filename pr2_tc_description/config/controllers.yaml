@@ -9,11 +9,6 @@ pr2:
       joint: torso_lift_joint
       pid: {p: 100.0, i: 0.1, d: 1.0}
 
-    world_joint_controller:
-      type: position_controllers/JointPositionController
-      joint: world_joint
-      pid: {p: 100.0, i: 0.1, d: 1.0}
-
     right_gripper_controller:
       type: "effort_controllers/JointTrajectoryController"
       joints:

@@ -108,4 +108,108 @@
 
     </xacro:macro>
 
+
+    <!-- Tilting Laser-->
+    <xacro:macro name="pr2_tilting_laser_v0" params="name parent laser_calib_ref *origin">
+
+        <joint name="${name}_mount_joint" type="revolute">
+        <axis xyz="0 1 0" />
+        <limit lower="-0.7854" upper="1.48353" effort="0.65" velocity="10.0" /> <!-- alpha tested velocity and effort limits -->
+        <safety_controller k_position="100" k_velocity="0.05" soft_lower_limit="${-0.7854+0.05}" soft_upper_limit="${1.48353-0.05}" />
+        <calibration falling="${laser_calib_ref}" />
+        <dynamics damping="0.008" />
+        <insert_block name="origin" />
+        <parent link="${parent}"/>
+        <child link="${name}_mount_link"/>
+        </joint>
+        <link name="${name}_mount_link">
+
+        <inertial>
+            <mass value="0.591" />
+            <origin xyz="-0.001136 0.00167 -0.00713" rpy="0 0 0" />
+            <inertia ixx="0.001195273" ixy="0.000023087" ixz="0.000037467" 
+                    iyy="0.001083956" iyz="0.000034906" 
+                    izz="0.000795014" />
+        </inertial>
+
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+            <mesh filename="package://pr2_description/meshes/tilting_laser_v0/tilting_hokuyo_png.dae" />
+            </geometry>
+            
+            <material name="Red" />
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+            <mesh filename="package://pr2_description/meshes/tilting_laser_v0/tilting_hokuyo_L.stl" />
+            </geometry>
+        </collision>
+        </link>
+
+        <xacro:hokuyo_lx30_laser_v0 name="${name}" parent="${name}_mount" ros_topic="tilt_scan" update_rate="40" min_angle="-1.3962634" max_angle="1.3962634" >
+        <origin xyz="0 0 0.03" rpy="0 0 0" />
+        </xacro:hokuyo_lx30_laser_v0>
+
+        <!-- extensions -->
+        <xacro:pr2_tilting_laser_gazebo_v0 name="${name}"/>
+        <xacro:pr2_tilting_laser_transmission_v0 name="${name}"/>
+    </xacro:macro>
+
+    <!-- Hokuyo-->
+    <xacro:macro name="hokuyo_lx30_laser_gazebo_v0" params="name ros_topic update_rate min_angle max_angle">
+        <gazebo reference="${name}_link">
+        <sensor type="ray" name="${name}">
+            <always_on>true</always_on>
+            <update_rate>${update_rate}</update_rate>
+            <pose>0 0 0 0 0 0</pose>
+            <visualize>false</visualize>
+            <ray>
+            <scan>
+                <horizontal>
+                <samples>640</samples>
+                <resolution>1</resolution>
+                <min_angle>${min_angle}</min_angle>
+                <max_angle>${max_angle}</max_angle>
+                </horizontal>
+            </scan>
+            <range>
+                <min>0.08</min>
+                <max>10.0</max>
+                <resolution>0.01</resolution>
+            </range>
+            </ray>
+            <plugin name="gazebo_ros_${name}_controller" filename="libgazebo_ros_laser.so">
+            <gaussianNoise>0.005</gaussianNoise>
+            <alwaysOn>true</alwaysOn>
+            <updateRate>${update_rate}</updateRate>
+            <topicName>${ros_topic}</topicName>
+            <frameName>${name}_link</frameName>
+            <hokuyoMinIntensity>101</hokuyoMinIntensity>
+            </plugin>
+        </sensor>
+        </gazebo>
+    </xacro:macro>
+    <xacro:macro name="hokuyo_lx30_laser_v0" params="name parent *origin ros_topic update_rate min_angle max_angle">
+        <joint name="${name}_joint" type="fixed">
+        <axis xyz="0 1 0" />
+        <insert_block name="origin" />
+        <parent link="${parent}_link"/>
+        <child link="${name}_link"/>
+        </joint>
+        <link name="${name}_link" type="laser">
+        <inertial>
+            <mass value="0.001" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.0001" />
+        </inertial>
+        </link>
+        <!-- gazebo extensions -->
+        <xacro:hokuyo_lx30_laser_gazebo_v0 name="${name}" ros_topic="${ros_topic}" update_rate="${update_rate}" min_angle="${min_angle}" max_angle="${max_angle}" />
+    </xacro:macro>
+
+
+
 </robot>
