@@ -90,4 +90,13 @@
     <xacro:property name="finger_mass" value="0.1" />
     <xacro:property name="gripper_size"  value= "0.05" />
 
+    <!-- simplified box collision geometry for hokuyo laser -->
+    <xacro:property name="base_laser_x" value="0.275" />
+    <xacro:property name="base_laser_y" value="0.0" />
+    <xacro:property name="base_laser_z" value="0.252" />
+    <xacro:property name="base_laser_size_x" value="0.06" />
+    <xacro:property name="base_laser_size_y" value="0.06" />
+    <xacro:property name="base_laser_size_z" value="0.03" />
+    <xacro:property name="base_laser_collision_offset_z" value="0.023" />
+
 </robot>
