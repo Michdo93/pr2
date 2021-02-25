@@ -1,0 +1,1 @@
+rosrun actionlib_tools axclient.py /tuck_arms

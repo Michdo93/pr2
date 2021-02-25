@@ -3,7 +3,7 @@
   <!--Load the joint controllers to param server-->
   <rosparam file="$(find pr2_tc_description)/config/controllers.yaml" command="load"/>
 
-  <node name="robot_state_publisher_butter_robot" pkg="robot_state_publisher" type="robot_state_publisher"
+  <node name="robot_state_publisher_pr2" pkg="robot_state_publisher" type="robot_state_publisher"
     respawn="false" output="screen">
         <param name="publish_frequency" type="double" value="5.0" />        
         <remap from="/joint_states" to="/pr2/joint_states" />
