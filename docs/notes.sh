@@ -16,3 +16,8 @@ catkin_make
 source devel/setup.bash
 rospack profile
 
+
+####################
+# Object recognition
+####################
+/static_cam_pub
