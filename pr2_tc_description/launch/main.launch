@@ -4,4 +4,10 @@
   <include file="$(find pr2_tc_description)/launch/robot_spawn.launch"/>
   <include file="$(find pr2_tc_description)/launch/start_rviz.launch"/>
   <include file="$(find pr2_tc_description)/launch/start_trajectory_controller.launch"/>
+  <include file="$(find pr2_tc_movit)/launch/pr2_planning_execution.launch">
+    <arg name="launch_rviz" value="false"/>
+  </include>
+  <include file="$(find pr2_tc_teleop)/launch/pr2_teleop_bridge.launch"/>
+  <include file="$(find pr2_tc_teleop)/launch/tuck_arms.launch"/>
+
 </launch>

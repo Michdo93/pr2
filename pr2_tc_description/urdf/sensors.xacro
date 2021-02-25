@@ -135,7 +135,7 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/tilting_laser_v0/tilting_hokuyo_png.dae" />
+            <mesh filename="package://pr2_tc_description/meshes/tilting_laser_v0/tilting_hokuyo_png.dae" />
             </geometry>
             
             <material name="Red" />
@@ -144,7 +144,7 @@
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/tilting_laser_v0/tilting_hokuyo_L.stl" />
+            <mesh filename="package://pr2_tc_description/meshes/tilting_laser_v0/tilting_hokuyo_L.stl" />
             </geometry>
         </collision>
         </link>

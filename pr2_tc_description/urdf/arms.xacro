@@ -25,14 +25,14 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/shoulder_v0/upper_arm_roll.stl"  />
+            <mesh filename="package://pr2_tc_description/meshes/shoulder_v0/upper_arm_roll.stl"  />
             </geometry>
             <material name="RollLinks" />
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/shoulder_v0/upper_arm_roll_L.stl"  />
+            <mesh filename="package://pr2_tc_description/meshes/shoulder_v0/upper_arm_roll_L.stl"  />
             </geometry>
         </collision>
         </link>
@@ -59,14 +59,14 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/upper_arm_v0/upper_arm.dae"  />
+            <mesh filename="package://pr2_tc_description/meshes/upper_arm_v0/upper_arm.dae"  />
             </geometry>
             <material name="Green" />
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/upper_arm_v0/upper_arm.stl"  />
+            <mesh filename="package://pr2_tc_description/meshes/upper_arm_v0/upper_arm.stl"  />
             </geometry>
         </collision>
         </link>
@@ -100,7 +100,7 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/upper_arm_v0/elbow_flex.dae"  />
+            <mesh filename="package://pr2_tc_description/meshes/upper_arm_v0/elbow_flex.dae"  />
             </geometry>
 
             <material name="Grey" />
@@ -109,7 +109,7 @@
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/upper_arm_v0/elbow_flex.stl"  />
+            <mesh filename="package://pr2_tc_description/meshes/upper_arm_v0/elbow_flex.stl"  />
             </geometry>
         </collision>
         </link>
@@ -140,7 +140,7 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/upper_arm_v0/forearm_roll.stl"  />
+            <mesh filename="package://pr2_tc_description/meshes/upper_arm_v0/forearm_roll.stl"  />
             </geometry>
 
             <material name="RollLinks" />
@@ -149,7 +149,7 @@
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/upper_arm_v0/forearm_roll_L.stl"  />
+            <mesh filename="package://pr2_tc_description/meshes/upper_arm_v0/forearm_roll_L.stl"  />
             </geometry>
         </collision>
         </link>
@@ -173,14 +173,14 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/forearm_v0/forearm.dae" />
+            <mesh filename="package://pr2_tc_description/meshes/forearm_v0/forearm.dae" />
         </geometry>
             <material name="Grey" />
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/forearm_v0/forearm.stl" />
+            <mesh filename="package://pr2_tc_description/meshes/forearm_v0/forearm.stl" />
             </geometry>
         </collision>
         </link>
@@ -208,14 +208,14 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/forearm_v0/wrist_flex.dae" />
+            <mesh filename="package://pr2_tc_description/meshes/forearm_v0/wrist_flex.dae" />
             </geometry>
             <material name="Grey" />
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/forearm_v0/wrist_flex.stl" />
+            <mesh filename="package://pr2_tc_description/meshes/forearm_v0/wrist_flex.stl" />
             </geometry>
         </collision>
         </link>
@@ -242,14 +242,14 @@
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/forearm_v0/wrist_roll.stl" />
+            <mesh filename="package://pr2_tc_description/meshes/forearm_v0/wrist_roll.stl" />
             </geometry>
             <material name="RollLinks" />
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/forearm_v0/wrist_roll_L.stl" />
+            <mesh filename="package://pr2_tc_description/meshes/forearm_v0/wrist_roll_L.stl" />
             </geometry>
         </collision>
         </link>

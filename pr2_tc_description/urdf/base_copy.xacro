@@ -17,14 +17,14 @@
             <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-                <mesh filename="package://pr2_description/meshes/base_v0/base.dae" />
+                <mesh filename="package://pr2_tc_description/meshes/base_v0/base.dae" />
             </geometry>
             <material name="White" />
             </visual>
             <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
-                <mesh filename="package://pr2_description/meshes/base_v0/base_L.stl" />
+                <mesh filename="package://pr2_tc_description/meshes/base_v0/base_L.stl" />
             </geometry>
             </collision>
         </link>
@@ -47,7 +47,7 @@
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
-                <mesh filename="package://pr2_description/meshes/base_v0/wheel.dae" />
+                <mesh filename="package://pr2_tc_description/meshes/base_v0/wheel.dae" />
                 </geometry>
                 <material name="Wheel_${suffix}" />
             </visual>
@@ -78,14 +78,14 @@
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
-                <mesh filename="package://pr2_description/meshes/base_v0/caster.stl" />
+                <mesh filename="package://pr2_tc_description/meshes/base_v0/caster.stl" />
                 </geometry>
                 <material name="Caster" />
             </visual>
             <collision>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
-                <mesh filename="package://pr2_description/meshes/base_v0/caster_L.stl" />
+                <mesh filename="package://pr2_tc_description/meshes/base_v0/caster_L.stl" />
                 </geometry>
             </collision>
             </link>

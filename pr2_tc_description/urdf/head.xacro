@@ -23,7 +23,7 @@
         <visual>
             <origin xyz="0 0 0.0" rpy="0 0 0 " />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/head_v0/head_pan_png.dae"  />
+            <mesh filename="package://pr2_tc_description/meshes/head_v0/head_pan_png.dae"  />
             </geometry>
             
             <material name="Blue" />
@@ -31,7 +31,7 @@
 
         <collision>
             <geometry>
-            <mesh filename="package://pr2_description/meshes/head_v0/head_pan_L.stl"  />
+            <mesh filename="package://pr2_tc_description/meshes/head_v0/head_pan_L.stl"  />
             </geometry>
         </collision>
 
@@ -67,7 +67,7 @@
         <visual>
             <origin xyz="0 0 0" rpy="0.0 0.0 0.0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/head_v0/head_tilt_green.dae"  />
+            <mesh filename="package://pr2_tc_description/meshes/head_v0/head_tilt_green.dae"  />
             </geometry>
             
             <material name="Green" />
@@ -76,7 +76,7 @@
         <collision>
             <origin xyz="0 0 0" rpy="0.0 0.0 0.0" />
             <geometry>
-            <mesh filename="package://pr2_description/meshes/head_v0/head_tilt_L.stl"  />
+            <mesh filename="package://pr2_tc_description/meshes/head_v0/head_tilt_L.stl"  />
             </geometry>
         </collision>
         </link>
