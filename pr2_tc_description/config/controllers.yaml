@@ -5,9 +5,17 @@ pr2:
       publish_rate: 50
 
     torso_lift_joint_controller:
-      type: position_controllers/JointPositionController
-      joint: torso_lift_joint
-      pid: {p: 100.0, i: 0.1, d: 1.0}
+      type: position_controllers/JointTrajectoryController
+      joints:
+        - torso_lift_joint
+      gains:
+        torso_lift_joint: {p: 100, i: 0.1, d: 1.0}
+      constraints:
+        goal_time: 10.0                  # Override default
+
+      state_publish_rate:  50            # Override default
+      action_monitor_rate: 30            # Override default
+      stop_trajectory_duration: 0        # Override default
 
     right_gripper_controller:
       type: "effort_controllers/JointTrajectoryController"
@@ -91,20 +99,33 @@ pr2:
       action_monitor_rate: 30            # Override default
       stop_trajectory_duration: 0        # Override default
       
-    head_pan_joint_controller:
-      type: position_controllers/JointPositionController
-      joint: head_pan_joint
-      pid: {p: 25.0, i: 12.0, d: 2.0}
-      
-    head_tilt_joint_controller:
-      type: position_controllers/JointPositionController
-      joint: head_tilt_joint
-      pid: {p: 49.6, i: 2.0, d: 1.6}
+    head_joint_controller:
+      type: position_controllers/JointTrajectoryController
+      joints:
+        - head_pan_joint
+        - head_tilt_joint
+      gains:
+        head_pan_joint: {p: 25.0, i: 12.0, d: 2.0}
+        head_tilt_joint: {p: 49.6, i: 2.0, d: 1.6}
+      constraints:
+        goal_time: 10.0                  # Override default
+
+      state_publish_rate:  50            # Override default
+      action_monitor_rate: 30            # Override default
+      stop_trajectory_duration: 0        # Override default
       
     laser_tilt_mount_joint_controller:
-      type: position_controllers/JointPositionController
-      joint: laser_tilt_mount_joint
-      pid: {p: 8.0, i: 0.1, d: 0.2}
+      type: position_controllers/JointTrajectoryController
+      joints:
+        - laser_tilt_mount_joint
+      gains:
+        laser_tilt_mount_joint: {p: 8.0, i: 0.1, d: 0.2}
+      constraints:
+        goal_time: 10.0                  # Override default
+
+      state_publish_rate:  50            # Override default
+      action_monitor_rate: 30            # Override default
+      stop_trajectory_duration: 0        # Override default
 
     fl_caster_rotation_joint_controller:
       type: position_controllers/JointPositionController

@@ -19,8 +19,7 @@
     torso_lift_joint_controller
     left_gripper_controller
     right_gripper_controller
-    head_pan_joint_controller
-    head_tilt_joint_controller
+    head_joint_controller
     laser_tilt_mount_joint_controller
     fl_caster_rotation_joint_controller
     fr_caster_rotation_joint_controller

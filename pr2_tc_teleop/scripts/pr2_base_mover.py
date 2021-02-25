@@ -83,7 +83,7 @@ class Pr2BaseMover(object):
             Float64,
             queue_size=1)
 
-        self._check_all_publishers()
+        #self._check_all_publishers()
 
     def _check_all_publishers(self):
         """

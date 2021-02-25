@@ -36,13 +36,13 @@
     <include>
       <uri>model://cup</uri>
       <name>cup</name>
-      <pose>0.857616 -0.911323 1.5 0 0 0 0</pose>
+      <pose>-0.902158 -1.010964 1.5 0 0 0 0</pose>
     </include>
 
     <include>
       <uri>model://banana</uri>
       <name>butter</name>
-      <pose>-0.040880 -1.242062 1.5 0 0 0 0</pose>
+      <pose>-0.942221 -1.483687 1.5 0 0 0 0</pose>
     </include>
 
     <include>
@@ -54,13 +54,13 @@
     <include>
       <uri>model://cocktail_glass</uri>
       <name>cocktail_glass</name>
-      <pose>0.277483 0.592540 1.156925 0 0 0 0</pose>
+      <pose>-0.919230 0.598989 1.156925 0 0 0 0</pose>
     </include>
 
     <include>
       <uri>model://drinking_glass</uri>
       <name>drinking_glass</name>
-      <pose>-0.439922 1.119806 1.5 0 0 0 0</pose>
+      <pose>-0.796252 0.263746 1.5 0 0 0 0</pose>
     </include>
 
 
@@ -69,13 +69,13 @@
     <include>
       <uri>model://cocacola</uri>
       <name>cocacola</name>
-      <pose>0.857616 0.911323 1.5 0 0 0 0</pose>
+      <pose>-1.021720 -0.230887 1.5 0 0 0 0</pose>
     </include>
 
     <include>
       <uri>model://portal_gun</uri>
       <name>portal_gun</name>
-      <pose>0.032840 1.430220 1.5 0 0 0 0</pose>
+      <pose>-0.929664 1.189074 1.5 0 0 0 0</pose>
     </include>
 
     

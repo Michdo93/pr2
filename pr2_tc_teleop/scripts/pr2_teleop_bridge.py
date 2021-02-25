@@ -11,14 +11,10 @@ class Pr2TeleopBridge(object):
     def __init__(self):
         
         rospy.loginfo("PR2 Teleop Bridge Initialising...")
-
-        self.pr2_cmd_vel_topic = "/pr2/cmd_vel"
-        #self._check_cmd_vel_ready()
-        rospy.Subscriber(self.pr2_cmd_vel_topic, Twist, self._cmd_vel_callback)
-
         self.pr2_mover = Pr2BaseMover()
-        
-        
+        self.pr2_cmd_vel_topic = "/pr2/cmd_vel"
+
+        rospy.Subscriber(self.pr2_cmd_vel_topic, Twist, self._cmd_vel_callback)
 
     def _check_cmd_vel_ready(self):
         self.cmd_vel = None
