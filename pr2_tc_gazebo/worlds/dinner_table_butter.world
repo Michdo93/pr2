@@ -63,9 +63,6 @@
       <pose>-0.796252 0.263746 1.5 0 0 0 0</pose>
     </include>
 
-
-
-
     <include>
       <uri>model://cocacola</uri>
       <name>cocacola</name>
@@ -78,6 +75,46 @@
       <pose>-0.929664 1.189074 1.5 0 0 0 0</pose>
     </include>
 
+
+    <!-- New Objects -->
+    
+    <include>
+      <uri>model://bottle_beer</uri>
+      <name>bottle_beer</name>
+      <pose>0.929664 1.189074 1.5 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://donut_frost_1</uri>
+      <name>donut_frost_1</name>
+      <pose>0.929664 0.598989 1.5 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://elephant</uri>
+      <name>elephant</name>
+      <pose>3.942221 0.0 0.0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://baseball_bat</uri>
+      <name>baseball_bat</name>
+      <pose>0.770313 -0.719096 1.5 0 0 0 0</pose>
+    </include>
+
+
+    <include>
+      <uri>model://bobeye</uri>
+      <name>bobeye</name>
+      <pose>2.0 1.189074 0.0 0 0 0 0</pose>
+    </include>
+
+
+    <include>
+      <uri>model://naokoeye</uri>
+      <name>naokoeye</name>
+      <pose>2.0 0.189074 0.0 0 0 0 0</pose>
+    </include>
     
     <!-- Lights-->
     <light name='user_point_light_0' type='point'>
