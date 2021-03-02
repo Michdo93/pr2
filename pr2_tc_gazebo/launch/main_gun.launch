@@ -9,7 +9,9 @@
 
 
 
-  <include file="$(find pr2_tc_gazebo)/launch/world.launch"/>
+  <include file="$(find pr2_tc_gazebo)/launch/world.launch">
+    <arg name="world_name" value="$(find pr2_tc_gazebo)/worlds/gun.world"/>
+  </include>
   <include file="$(find pr2_tc_description)/launch/robot_spawn.launch">
     <arg name="x" value="$(arg x)" />
     <arg name="y" value="$(arg y)" />
@@ -18,5 +20,12 @@
     <arg name="pitch" value="$(arg pitch)"/>
     <arg name="yaw" value="$(arg yaw)" />
   </include>
+  <include file="$(find pr2_tc_description)/launch/start_rviz.launch"/>
+  <include file="$(find pr2_tc_description)/launch/start_trajectory_controller.launch"/>
+  <include file="$(find pr2_tc_movit)/launch/pr2_planning_execution.launch">
+    <arg name="launch_rviz" value="false"/>
+  </include>
+  <include file="$(find pr2_tc_teleop)/launch/pr2_teleop_bridge.launch"/>
+  <include file="$(find pr2_tc_teleop)/launch/tuck_arms.launch"/>
 
 </launch>
