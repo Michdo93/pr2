@@ -9,10 +9,10 @@
         <param name="screenOutput" value="false"/>
         <param name="publishImage" value="true"/>
         <param name="publishMarkers" value="true"/>
-        <param name="subscribeDepth" value="true"/>        
+        <param name="subscribeDepth" value="false"/>        
         <param name="maxContourPoints" value="-1"/>        
         
-        <rosparam param="selectedOnStartSimple">[3]</rosparam>
+        <rosparam param="selectedOnStartSimple">[1,3]</rosparam>
         <rosparam param="selectedOnStartComplex">[-1]</rosparam>
         
     </node>        
