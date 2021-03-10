@@ -35,26 +35,26 @@
 
     
     <include>
-      <uri>model://gun</uri>
-      <name>gun0</name>
+      <uri>model://bottle_beer</uri>
+      <name>bottle_beer</name>
       <pose>-0.770313 -0.719096 1.5 0 0 0 0</pose>
     </include>
 
     <include>
-      <uri>model://gun</uri>
-      <name>gun1</name>
+      <uri>model://banana</uri>
+      <name>banana</name>
       <pose>-0.919230 0.598989 1.156925 0 0 0 0</pose>
     </include>
 
     <include>
-      <uri>model://gun</uri>
-      <name>gun2</name>
+      <uri>model://donut_frost_1</uri>
+      <name>donut_frost_1</name>
       <pose>-0.796252 0.263746 1.5 0 0 0 0</pose>
     </include>
 
     <include>
       <uri>model://gun</uri>
-      <name>gun3</name>
+      <name>gun0</name>
       <pose>-0.796252 -0.230887 1.5 0 0 0 0</pose>
     </include>
 
