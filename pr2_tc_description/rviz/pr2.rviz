@@ -3,8 +3,7 @@ Panels:
     Help Height: 0
     Name: Displays
     Property Tree Widget:
-      Expanded:
-        - /PointCloud21
+      Expanded: ~
       Splitter Ratio: 0.5
     Tree Height: 383
   - Class: rviz/Selection
@@ -362,6 +361,7 @@ Visualization Manager:
         "": true
         Grid: true
         Image: true
+        Marker: true
         PointCloud2: true
         RobotModel: true
         TF: true
@@ -569,54 +569,15 @@ Visualization Manager:
       Marker Topic: /surface_objects
       Name: Marker
       Namespaces:
-        surface: true
-        surface_0: true
-        surface_0_object_0_axes: true
-        surface_0_object_1_axes: true
-        surface_0_object_2_axes: true
-        surface_0_object_3_axes: true
-        surface_0_object_4_axes: true
-        surface_0_object_5_axes: true
-        surface_0_object_6_axes: true
-        surface_0_object_7_axes: true
-        surface_0_object_8_axes: true
-        surface_1: true
-        surface_1_object_0_axes: true
-        surface_1_object_1_axes: true
-        surface_1_object_2_axes: true
-        surface_1_object_3_axes: true
-        surface_1_object_4_axes: true
-        surface_1_object_5_axes: true
-        surface_2: true
-        surface_2_object_0_axes: true
-        surface_2_object_18_axes: true
-        surface_2_object_19_axes: true
-        surface_2_object_1_axes: true
-        surface_2_object_20_axes: true
-        surface_2_object_21_axes: true
-        surface_2_object_22_axes: true
-        surface_2_object_23_axes: true
-        surface_2_object_24_axes: true
-        surface_2_object_25_axes: true
-        surface_2_object_26_axes: true
-        surface_2_object_27_axes: true
-        surface_2_object_28_axes: true
-        surface_2_object_29_axes: true
-        surface_2_object_2_axes: true
-        surface_2_object_30_axes: true
-        surface_2_object_31_axes: true
-        surface_2_object_32_axes: true
-        surface_2_object_33_axes: true
-        surface_2_object_34_axes: true
-        surface_2_object_35_axes: true
-        surface_2_object_36_axes: true
-        surface_2_object_37_axes: true
-        surface_2_object_38_axes: true
-        surface_2_object_39_axes: true
-        surface_2_object_3_axes: true
-        surface_2_object_40_axes: true
-        surface_2_object_41_axes: true
-        surface_2_object_42_axes: true
+        {}
+      Queue Size: 100
+      Value: true
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /darknet_ros_3d/markers
+      Name: MarkerArray
+      Namespaces:
+        darknet3d: true
       Queue Size: 100
       Value: true
   Enabled: true
@@ -663,9 +624,9 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.7853994369506836
+      Pitch: 0.6853995323181152
       Target Frame: base_link
-      Yaw: 2.209923028945923
+      Yaw: 2.134923219680786
     Saved: ~
 Window Geometry:
   Camera:
